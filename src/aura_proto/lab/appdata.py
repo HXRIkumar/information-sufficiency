@@ -320,9 +320,11 @@ def inspect_release(root: Path) -> dict:
     from aura_proto.lab.reference_report import verify as verify_references
 
     counts.update(verify_references(root, root / "references"))
+    from aura_proto.lab.oracle_stability import verify as verify_oracle_stability
     from aura_proto.lab.partition import verify as verify_partition
     from aura_proto.lab.sufficiency import verify as verify_sufficiency
 
     counts.update(verify_sufficiency(root, root / "diagnostics" / "sufficiency.json"))
     counts.update(verify_partition(root, root / "diagnostics" / "partition.json"))
+    counts.update(verify_oracle_stability(root, root / "diagnostics" / "oracle-stability.json"))
     return counts

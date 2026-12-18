@@ -90,6 +90,23 @@ The flag distinguishes more than two observed training categories, or rounded tr
 
 After seeing the two main results, we ran a higher-access comparison. On every outer training fold we tried all three actions individually over three new inner folds, selected each field’s best mean balanced accuracy and tested the combined plan on untouched outer rows. This consumed 2,466 inner fits on OpenML and 2,772 on UCI. It changed 163 and 161 default actions respectively. Single-column results were 73.1183% and 69.2065%. Whole pipelines scored 72.7900% and 69.1805%. The search can see training labels and incurs extra computational cost. Its decisions are fixed before outer evaluation, following the separation motivated by [Cawley and Talbot (2010)](https://jmlr.csail.mit.edu/papers/v11/cawley10a.html). This is a univariate search, so it need not optimize interactions.
 
+### How often is the oracle unambiguous?
+
+The highest score on held-out rows is an optimistic reference. Its identity may depend on which rows happened to be tested. In a [retrospective check](ORACLE_STABILITY.md), we kept every choice within a stated gap of the highest balanced accuracy on each outer fold. We then aligned the same field and classifier across its three test folds. A clear repeat winner must be the **only** acceptable action in each fold, and the same action each time. A shared action only needs to be acceptable in all three.
+
+| Gap in percentage points | Multiple acceptable choices, OpenML | Multiple acceptable choices, UCI | Clear repeat winners, OpenML | Clear repeat winners, UCI |
+|---|---:|---:|---:|---:|
+| 0 | 182 / 384 | 185 / 426 | 6 / 128 | 10 / 142 |
+| 0.1 | 193 / 384 | 211 / 426 | 5 / 128 | 8 / 142 |
+| 0.5 | 257 / 384 | 275 / 426 | 0 / 128 | 4 / 142 |
+| 1.0 | 304 / 384 | 357 / 426 | 0 / 128 | 1 / 142 |
+
+At 0.5 points, 78 of 128 pilot field and classifier pairs and 98 of 142 UCI pairs had at least one shared action. A lack of a clear winner can therefore coexist with a usable choice. In just two pairs per collection a fixed alternative qualified on every split while the default failed on every split. These counts refer to one column at a time. They give no assurance about combinations.
+
+The training-only nested search met the half-point margin in 275 of 384 and 318 of 426 cases. Defaults qualified in 275 and 326. The identical pilot totals mask 47 cases where only the search qualified and 47 where only the default qualified. The corresponding UCI counts were 36 and 44. With source groups weighted equally, the qualification rates for search and defaults were 74.32% and 74.85% in the pilot and 75.16% and 76.97% on UCI. These are rates of meeting a margin, distinct from the classifier accuracy measured above.
+
+The 0.5-point margin is illustrative. Close scores may arise from true similarity or limited test resolution. Fold training sets overlap, and the choices share test observations. None of these counts establishes statistical equivalence or provides independent ground-truth labels. We use observed performance differences as the endpoint and retain the acceptable sets as a diagnostic. The [recorded breakdown](../../results/diagnostics/oracle-stability.json) also reports each task and classifier separately.
+
 ### Confidence and fallback
 
 At the exploratory 0.5-point tolerance, 72.9% of the pilot’s initial 4B choices were acceptable. The restricted softmax gave a Brier score of 0.2279, ten-bin expected calibration error of 0.1489 and failure-detection AUROC of 0.5042. AUROC near 0.5 indicates little ability to rank failures. Brier score measures mean squared probability error. Calibration error measures the weighted absolute gap between confidence and observed acceptance in each bin. See [Brier (1950)](https://viterbi-web.usc.edu/~shaddin/teaching/cs699fa17/docs/Brier50.pdf), [Guo et al. (2017)](https://proceedings.mlr.press/v70/guo17a.html) and [Xiong et al. (2024)](https://arxiv.org/abs/2306.13063). These restricted probabilities do not directly estimate the downstream event. The tolerance and uncertainty diagnostics are exploratory.
@@ -148,7 +165,7 @@ The most defensible claim at this point concerns measurement. Descriptive eviden
 
 - [OpenML sources](SOURCES.md), [UCI sources](UCI.md), [model revisions](../../src/aura_proto/lab/models.json), [additional family](../../src/aura_proto/lab/replication.json).
 - [Public pilot](PILOT_PLAN.md), [additional family](REPLICATION.md), [pipeline replay](FOLLOW_UP.md), [diagnostics](DIAGNOSTICS.md), [selective action](SELECTIVE.md), [stopping](STOPPING.md), [catalogue flag](METADATA.md), [UCI follow-up](HOLDOUT.md).
-- [Supervised search and symmetry](REFERENCES_PLAN.md), [sufficiency analysis](SUFFICIENCY_PLAN.md), [partition control](PARTITION_CONTROL.md).
+- [Supervised search and symmetry](REFERENCES_PLAN.md), [sufficiency analysis](SUFFICIENCY_PLAN.md), [partition control](PARTITION_CONTROL.md), [oracle stability](ORACLE_STABILITY.md).
 - [Replicate the numbers](REPRODUCE.md), [inspect records](../../results/README.md), [launch the project](../../README.md).
 
 The team should verify the generated implementation and draft, replicate the study independently, and follow its institution’s and intended venue’s policies on AI-assisted work and authorship. Internal hashes protect against accidental changes. They do not constitute third-party registration or independent validation.

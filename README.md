@@ -27,6 +27,8 @@ Scores are the balanced accuracy of the resulting classifiers. The differences u
 
 A second analysis asks when one action could have worked for every field with the same hints. At a 0.5-point tolerance the retrospective minimum misses were 33 of 384 and 35 of 426, respectively. Richer profiles dramatically reduced these counts, but random splits into groups of the same sizes did nearly as well. See the [method, evidence and limitations](docs/lab/PAPER.md). None of the exploratory comparisons establishes originality, production safety or acceptance for publication.
 
+**How reliable is the answer key?** We tried three options for each column. In 257 of 384 pilot cases and 275 of 426 UCI cases, two or more choices came within half a percentage point of the best observed score. That margin was chosen for exploration. A single winning label would hide how often alternatives performed similarly. See the [split-by-split check](docs/lab/PAPER.md#how-often-is-the-oracle-unambiguous).
+
 ## Run the demo
 
 1. Extract the entire project. Open **Information-Sufficiency.html** in a browser to use Results, Decisions, Validation, UCI check, Demos and Methods offline. Recorded examples are clearly labeled. No Python or internet connection is required for this file.

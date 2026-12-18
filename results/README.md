@@ -25,6 +25,7 @@ Begin with [the guide brief](../docs/briefs/Information-Sufficiency-Guide.pdf). 
 - `references/openml`, `references/uci` and `references/summary.json` hold three-fold inner training results, all selected actions, recorded split hashes, outer scores and whole-pipeline symmetry comparisons.
 - `diagnostics/sufficiency.json` computes minimum missed acceptable sets and persistent counterexamples per collection. Each field, classifier and fold contributes once.
 - `diagnostics/partition.json` gives exact expectations for randomly regrouping columns at the same group sizes. The full-profile comparison assumes access to all summaries.
+- `diagnostics/oracle-stability.json` checks the acceptable sets of three actions against the training-only search on the original 810 cases. The 270 field and classifier pairs each span three folds. The `group_rates` entries are fractions between zero and one.
 - The [analysis guide](../docs/lab/PAPER.md) distinguishes each endpoint, cost and sampling unit.
 
 ## Units

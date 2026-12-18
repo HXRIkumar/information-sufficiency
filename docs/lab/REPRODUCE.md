@@ -84,10 +84,11 @@ For fresh OpenML and UCI studies using different weights, create a new protocol 
 ```sh
 python -m aura_proto.lab.reference_report --folder results/references --check
 python -m aura_proto.lab.sufficiency --out results/diagnostics/sufficiency.json --check
+python -m aura_proto.lab.oracle_stability --out results/diagnostics/oracle-stability.json --check
 python -m aura_proto.lab.partition --out results/diagnostics/partition.json --check
 ```
 
-These commands require only the installed CPU dependencies and saved measurements. The last control reads the fixed sufficiency report. The single `sufficiency verify` command also runs all three checks. For a fresh supervised run after downloading the hash-matched OpenML and UCI files, run the following from the project root. The program trains on the inner training rows and compares against the stored outer split identifiers, per-action scores and sampling rules. It halts on a discrepancy.
+These commands require only the installed CPU dependencies and saved measurements. The last control reads the fixed sufficiency report. The [oracle check](ORACLE_STABILITY.md) joins every candidate score to the independent inner selection for the same field. The single `sufficiency verify` command also runs all four checks. For a fresh supervised run after downloading the hash-matched OpenML and UCI files, run the following from the project root. The program trains on the inner training rows and compares against the stored outer split identifiers, per-action scores and sampling rules. It halts on a discrepancy.
 
 ```sh
 python -m aura_proto.lab.inner_run --out runs/supervised

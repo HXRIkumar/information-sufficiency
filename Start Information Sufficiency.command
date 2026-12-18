@@ -32,4 +32,10 @@ if [ ! -x .venv/bin/python ] || ! .venv/bin/python -c 'import sklearn, arff, fas
     .venv/bin/python -m pip install ".[web]"
   fi
 fi
-.venv/bin/python -m aura_proto.lab.launch
+.venv/bin/python -m aura_proto.lab.launch || {
+  status=$?
+  case "$status" in
+    130|143) exit 0 ;;  # Normal shutdown by Ctrl+C or a process manager
+    *) on_error; exit "$status" ;;
+  esac
+}
