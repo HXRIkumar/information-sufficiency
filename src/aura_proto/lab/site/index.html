@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Information Sufficiency · Preprocessing lab</title>
+    <link rel="icon" href="data:," />
+    <style>
+      __AURA_CSS__
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap topline">
+        <div class="brand">
+          <svg width="36" height="34" viewBox="0 0 38 34" aria-hidden="true">
+            <rect x="2" y="6" width="7" height="23" rx="2" fill="#087865" />
+            <path d="M13 6h20v6H19v3h14v14H13v-6h14v-3H13Z" fill="#153939" /></svg
+          >Information Sufficiency
+        </div>
+        <nav aria-label="Lab">
+          <button data-tab="results">Results</button><button data-tab="trace">Decisions</button
+          ><button data-tab="validation">Validation</button
+          ><button data-tab="external" id="external-nav" hidden>UCI check</button
+          ><button data-tab="csv">Test a CSV</button><button data-tab="methods">Methods</button>
+        </nav>
+        <button id="export" class="outline">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            stroke="currentColor"
+            stroke-width="1.8"
+            fill="none"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          >Export CSV
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="study-controls">
+        <div class="intro">
+          <div>
+            <div class="eyebrow" id="context">Exploratory pilot</div>
+            <h1 id="title">When is a summary worth it?</h1>
+          </div>
+          <div class="filters">
+            <label>Decision model<select id="agent"></select></label
+            ><label id="scope-field"
+              >Study scope<select id="scope">
+                <option value="primary">Encoding + imputation</option>
+                <option value="extended">Include transformations</option>
+              </select></label
+            >
+            <label id="score-field" hidden
+              >Evaluation<select id="endpoint">
+                <option value="single">One column at a time</option>
+                <option value="whole">Whole pipeline</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div class="budget panel" id="budget-panel">
+          <div><strong>Inspection budget</strong><small>Maximum share of each batch</small></div>
+          <div class="buttons" id="budget-group" role="group" aria-label="Inspection budget"></div>
+          <div class="budgetbar">
+            <div id="tiles"></div>
+            <span id="allocation"></span>
+          </div>
+        </div>
+      </div>
+      <section id="results">
+        <div id="resultgrid" class="grid">
+          <div class="panel plot">
+            <div class="flex">
+              <div>
+                <h2>Balanced accuracy by budget</h2>
+                <p id="subtitle" class="muted"></p>
+              </div>
+              <span class="pill" id="sample"></span>
+            </div>
+            <div id="legend"></div>
+            <div id="chart"></div>
+            <div id="chart-note"></div>
+          </div>
+          <aside class="finding panel" id="finding"></aside>
+        </div>
+        <div class="panel tablepanel">
+          <div class="flex">
+            <div>
+              <h2>Policy comparison</h2>
+              <p class="muted">Same evaluation cases, varied access to training summaries</p>
+            </div>
+            <button class="text" data-go="trace">Inspect decisions <span>→</span></button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Balanced accuracy</th>
+                  <th>Macro F1</th>
+                  <th>Summaries</th>
+                  <th>Model passes</th>
+                  <th>Input tokens</th>
+                </tr>
+              </thead>
+              <tbody id="policyrows"></tbody>
+            </table>
+          </div>
+          <p class="footnote" id="table-note"></p>
+        </div>
+        <div class="grid extras">
+          <div id="family-chart" class="panel"></div>
+          <div id="behavior" class="panel"></div>
+        </div>
+      </section>
+      <section id="trace" hidden>
+        <div class="filters trace-filters">
+          <label>Dataset<select id="dataset"></select></label
+          ><label
+            >Downstream model<select id="downstream">
+              <option value="">Both classifiers</option>
+              <option value="lr">Logistic regression</option>
+              <option value="hgb">Boosted trees</option>
+            </select></label
+          ><label
+            >Show<select id="filter">
+              <option value="">All cases</option>
+              <option value="inspected">Inspected by router</option>
+              <option value="changed">Action changed</option>
+              <option value="helped">Summary helped</option>
+              <option value="hurt">Summary hurt</option>
+            </select></label
+          ><label>Find a column<input type="search" id="search" placeholder="Filter by name" /></label>
+        </div>
+        <div class="grid tracegrid">
+          <div class="panel tablepanel" id="caselist"></div>
+          <div id="detail" class="panel"></div>
+        </div>
+      </section>
+      <section id="validation" hidden>
+        <div id="exercise"></div>
+        <div id="compat-openml"></div>
+        <div id="validation-content"></div>
+      </section>
+      <section id="external" hidden>
+        <div class="notice explain flex uci-controls">
+          <div id="external-context"></div>
+          <label
+            >Comparison<select id="comparison">
+              <option value="random">Router vs. random</option>
+              <option value="default">Router vs. defaults</option>
+              <option value="flag">Extra flag vs. router</option>
+            </select></label
+          >
+        </div>
+        <div class="grid mainChart ext-overview">
+          <div class="panel" id="external-chart"></div>
+          <aside class="finding panel" id="external-finding" aria-live="polite"></aside>
+        </div>
+        <div class="grid methodgrid validation-grid" id="external-details"></div>
+        <div id="compat-uci"></div>
+        <div id="external-references"></div>
+        <div class="panel tablepanel">
+          <div class="flex">
+            <div>
+              <h2>External policy comparison</h2>
+              <p class="muted">
+                Frozen settings on 12 new tables. The green row marks the original learned router.
+              </p>
+            </div>
+            <button type="button" class="text" id="save-holdout">Export effects CSV ↓</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Balanced accuracy</th>
+                  <th>Macro F1</th>
+                  <th>Full summaries</th>
+                  <th>Catalogue flags</th>
+                </tr>
+              </thead>
+              <tbody id="external-policies"></tbody>
+            </table>
+          </div>
+          <p class="footnote" id="external-cost"></p>
+        </div>
+        <div class="panel tablepanel">
+          <div class="flex">
+            <div>
+              <h2>Source register and split audit</h2>
+              <p class="muted">
+                Select a source for UCI details or expand its name to see our selection rules.
+              </p>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>UCI source</th>
+                  <th>Available</th>
+                  <th>Sampled</th>
+                  <th>Encoding</th>
+                  <th>Imputation</th>
+                  <th>Classes</th>
+                  <th>Split overlap</th>
+                </tr>
+              </thead>
+              <tbody id="external-register"></tbody>
+            </table>
+          </div>
+          <p class="footnote">
+            Overlap counts identical predictor rows found on both sides of a split. The check cannot
+            identify every related person, time period, website or hidden entity. This is a preprocessing
+            study on public data. The results cannot guide decisions about patients or websites.
+          </p>
+        </div>
+      </section>
+      <section id="csv" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Local evaluation</div>
+            <h1>Try your own data</h1>
+          </div>
+        </div>
+        <div id="offline"></div>
+        <div class="grid uploadgrid" id="local-run">
+          <form class="panel" id="csv-form">
+            <h2>Classification test</h2>
+            <p class="muted">
+              Use a labeled UTF-8 CSV with 60–3,000 rows and up to 40 columns. Blank values and ? count as
+              missing.
+            </p>
+            <label id="drop"
+              ><input id="file" type="file" accept=".csv,text/csv" /><svg
+                width="30"
+                height="30"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" /></svg
+              ><strong id="filename">Choose or drop a CSV</strong><small>Maximum 4 MB</small></label
+            >
+            <div class="example-row">
+              <span>Or try an example</span
+              ><button class="text" id="penguins" type="button">Penguins</button
+              ><button class="text" id="phishing" type="button">Phishing</button
+              ><button class="text" id="example" type="button">Wine</button>
+            </div>
+            <p id="example-note" class="muted"></p>
+            <div class="formrows">
+              <label
+                >Target column<select required id="target">
+                  <option value="">Choose a CSV first</option>
+                </select></label
+              >
+              <label>Decision model<select id="engine"></select></label>
+              <label
+                >Classifier<select id="classifier">
+                  <option value="lr">Logistic regression</option>
+                  <option value="hgb">Boosted trees</option>
+                </select></label
+              >
+              <label
+                >Inspection budget<select id="capacity">
+                  <option value="0">0%</option>
+                  <option value=".10">10%</option>
+                  <option value=".25" selected>25%</option>
+                  <option value=".50">50%</option>
+                  <option value="1">100%</option>
+                </select></label
+              >
+            </div>
+            <label class="mode"
+              >When to inspect<select id="spend">
+                <option value="fixed">Fill the allowed slots</option>
+                <option value="positive">Only for predicted gains above zero</option>
+              </select></label
+            >
+            <label class="search-control"
+              ><input type="checkbox" id="cv-search" />
+              <span
+                ><strong>Compare with supervised search</strong
+                ><small
+                  >Try each alternative on three training folds. Uses labels and may take longer.</small
+                ></span
+              ></label
+            >
+            <details id="mapping">
+              <summary>Column types and exclusions</summary>
+              <p class="muted">
+                Exclude IDs and post-outcome fields. Set numeric category codes to categorical.
+              </p>
+              <div id="fields"></div>
+            </details>
+            <details id="exports">
+              <summary>Optional train and test download</summary>
+              <label
+                >Prepare numeric matrices<select id="matrices">
+                  <option value="">No data export</option>
+                  <option value="pipeline">Learned router</option>
+                  <option value="selective">Router with fallback</option>
+                  <option value="schema">Schema only</option>
+                  <option value="default">Simple defaults</option>
+                  <option value="supervised">Supervised search · runs extra fits</option>
+                </select></label
+              >
+              <p class="muted">
+                Keep downloaded files private. Numeric rows and column names can still reveal sensitive
+                information.
+              </p>
+            </details>
+            <div id="form-error" role="alert"></div>
+            <button class="primary" id="run" type="submit">Run local evaluation →</button>
+            <button class="text" id="clear-file" type="button">Clear data and results</button>
+          </form>
+          <div id="outcome" aria-live="polite" class="panel"></div>
+        </div>
+      </section>
+      <section id="methods" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">Exploratory study · public-1</div>
+            <h1>How the study measures value</h1>
+          </div>
+        </div>
+        <div class="grid methodgrid" id="explainer"></div>
+        <div class="panel references">
+          <h2>Methods and sources</h2>
+          <p class="muted">Background for the research question and validation choices</p>
+          <p>
+            <a href="https://arxiv.org/abs/2602.07371" target="_blank" rel="noopener noreferrer"
+              >DeepPrep</a
+            >
+            explores data preparation with execution feedback.
+            <a href="https://arxiv.org/abs/2411.06037" target="_blank" rel="noopener noreferrer"
+              >Sufficient Context</a
+            >
+            studies whether evidence is enough for a language model to answer.
+            <a href="https://arxiv.org/abs/2406.18665" target="_blank" rel="noopener noreferrer"
+              >RouteLLM</a
+            >
+            studies cost-aware routing.
+          </p>
+          <p>
+            See
+            <a
+              href="https://link.springer.com/article/10.1007/s00180-022-01207-6"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Pargent et al.</a
+            >
+            for encoding benchmarks and
+            <a
+              href="https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giac013/6568998"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Perez-Lebel et al.</a
+            >
+            for imputation benchmarks. The pilot’s tasks, cutoffs and fallbacks are design choices in this
+            study.
+          </p>
+          <p>
+            <a
+              href="https://link.springer.com/article/10.1007/s13222-022-00413-2"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Neutatz et al.</a
+            >
+            used balanced accuracy to study data cleaning.
+            <a href="https://www.mdpi.com/2073-431X/15/11/762" target="_blank" rel="noopener noreferrer"
+              >González-Garay and Macias-Toro</a
+            >
+            used balanced accuracy and macro F1 when comparing imputation methods.
+            <a
+              href="https://www.sciencedirect.com/science/article/pii/S0004370203000791"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Dash and Liu</a
+            >
+            studied inconsistent labels for identical feature patterns. Here more than one action can meet a
+            tolerance.
+          </p>
+          <p id="version-id" class="muted"></p>
+        </div>
+        <div class="panel tablepanel">
+          <div class="flex">
+            <div>
+              <h2>Dataset register</h2>
+              <p class="muted">
+                OpenML source pages include the original authors, task definitions and citation details.
+              </p>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>OpenML source</th>
+                  <th>Version</th>
+                  <th>Role</th>
+                  <th>Rows used</th>
+                  <th>Source rows</th>
+                  <th>Model fits</th>
+                </tr>
+              </thead>
+              <tbody id="register"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>Information Sufficiency &nbsp;·&nbsp; Preprocessing lab</span
+        ><span>Hari K &nbsp; / &nbsp; R Santosh Kumaar &nbsp; · &nbsp; SRM IST</span>
+      </footer>
+    </main>
+    <noscript>Enable JavaScript to inspect local experiment results.</noscript>
+    <script type="application/json" id="study">
+      __AURA_DATA__
+    </script>
+    <script>
+      __AURA_JS__
+    </script>
+  </body>
+</html>

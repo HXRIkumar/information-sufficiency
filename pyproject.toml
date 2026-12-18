@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "information-sufficiency"
+version = "0.2.0"
+description = "Information Sufficiency — budgeted inspection for tabular preprocessing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    # Oracle downstream procedure 𝔇 + τ statistics (Oracle Design v1 §5/§7, Phase 4B).
+    "numpy>=1.26",
+    "scikit-learn>=1.6,<1.10",
+    "liac-arff==2.5.0",
+    "pandas>=2.2,<3",
+    "threadpoolctl>=3.5",
+    "scipy>=1.11",
+]
+
+[project.scripts]
+sufficiency = "aura_proto.lab.cli:main"
+aura = "aura_proto.lab.cli:main"
+
+[project.optional-dependencies]
+local = [
+    "mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx==0.32.5; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "transformers==5.27.1; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+web = [
+    "fastapi>=0.120,<1",
+    "uvicorn>=0.35,<1",
+]
+dev = [
+    "fastapi>=0.120,<1",
+    "uvicorn>=0.35,<1",
+    "pytest>=8.0",
+    "ruff>=0.5",
+    # The retry-policy tests (tests/evaluation/test_confirmatory_run.py) construct
+    # real openai exception objects, which require httpx (an openai dependency);
+    # both are therefore test dependencies of the dev group. No live call is made —
+    # live-API tests still skip without OPENAI_API_KEY + RUN_LIVE.
+    "openai>=1.0",
+    "httpx>=0.27,<1",
+]
+# Phase 5A agent harness (live LLM calls). The `openai` import in src/ is lazy, so
+# the base package imports without the SDK; installing `.[dev]` includes it for the
+# offline retry-policy tests (see above).
+agents = [
+    "openai>=1.0",
+    "python-dotenv>=1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aura_proto"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests may use assert and slightly looser conventions.
+"tests/**" = ["S101"]
+# Preserve the source hash of the recorded pilot coordinator.
+"src/aura_proto/lab/experiment.py" = ["C408"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.uv]
+constraint-dependencies = [
+  "scikit-learn==1.8.0",
+  "numpy==2.4.6; python_version >= '3.12'",
+  "scipy==1.17.1; python_version >= '3.12'",
+]
+
+[tool.ruff.format]
+# Historical decision documents include pseudocode and retain their authored bytes.
+exclude = ["docs/decisions/*.md"]

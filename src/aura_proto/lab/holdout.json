@@ -1,0 +1,383 @@
+[
+  {
+    "id": 46,
+    "name": "Hepatitis records",
+    "original": "Hepatitis",
+    "url": "https://archive.ics.uci.edu/static/public/46/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/46/hepatitis",
+    "doi": "10.24432/C5Q59J",
+    "expected": 155,
+    "bytes": 8053,
+    "sha256": "79377934000c89e8ec579cb22486f236d96e37b57e179ec849ee790816cb8fe6",
+    "target": "Class",
+    "encoding": [],
+    "imputation": [
+      "Bilirubin",
+      "Alk Phosphate",
+      "Sgot",
+      "Albumin",
+      "Protime"
+    ],
+    "numeric": [
+      "Age"
+    ],
+    "categorical": [
+      "Sex",
+      "Steroid",
+      "Antivirals",
+      "Fatigue",
+      "Malaise",
+      "Anorexia",
+      "Liver Big",
+      "Liver Firm",
+      "Spleen Palpable",
+      "Spiders",
+      "Ascites",
+      "Varices"
+    ],
+    "entity": "",
+    "reason": "Use numeric measurements with missing values. Exclude histology."
+  },
+  {
+    "id": 89,
+    "name": "Solar activity",
+    "original": "Solar Flare",
+    "url": "https://archive.ics.uci.edu/static/public/89/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/89/solar+flare",
+    "doi": "10.24432/C5530G",
+    "expected": 1389,
+    "bytes": 36342,
+    "sha256": "a653db52e851ede9935cf95ab46d58ffcf5e9e221d861bf51c894ccd27f081ac",
+    "target": "common flares",
+    "encoding": [
+      "modified Zurich class",
+      "largest spot size",
+      "spot distribution",
+      "activity",
+      "evolution",
+      "previous 24 hour flare activity"
+    ],
+    "imputation": [],
+    "numeric": [],
+    "categorical": [
+      "historically-complex",
+      "became complex on this pass",
+      "area",
+      "area of largest spot"
+    ],
+    "entity": "",
+    "reason": "Classify any common flare against none. Exclude both other flare outcomes. Random folds do not test future forecasting."
+  },
+  {
+    "id": 161,
+    "name": "Mammography records",
+    "original": "Mammographic Mass",
+    "url": "https://archive.ics.uci.edu/static/public/161/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/161/mammographic+mass",
+    "doi": "10.24432/C53K6Z",
+    "expected": 961,
+    "bytes": 13817,
+    "sha256": "51b86255a47927b721e09f119630be746beb9fd3e729f9c3c86630382a03352f",
+    "target": "Severity",
+    "encoding": [
+      "Shape",
+      "Margin",
+      "Density"
+    ],
+    "imputation": [
+      "Age"
+    ],
+    "numeric": [],
+    "categorical": [],
+    "entity": "",
+    "reason": "Exclude the assessment score BI-RADS. Retain the observed feature missingness."
+  },
+  {
+    "id": 296,
+    "name": "Hospital readmissions",
+    "original": "Diabetes 130-US Hospitals for Years 1999-2008",
+    "url": "https://archive.ics.uci.edu/static/public/296/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008",
+    "doi": "10.24432/C5230J",
+    "expected": 101766,
+    "bytes": 19545081,
+    "sha256": "f792c388d9b470aac4fbf21c39b176534d55a116e7626881c30bbe7ab0341422",
+    "target": "readmitted",
+    "encoding": [
+      "race",
+      "gender",
+      "age",
+      "admission_type_id",
+      "admission_source_id",
+      "medical_specialty"
+    ],
+    "imputation": [],
+    "numeric": [
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient"
+    ],
+    "categorical": [],
+    "entity": "patient_nbr",
+    "reason": "Keep one record per patient. Use intake fields and prior utilization. Omit encounter ID, discharge codes, hospital course and treatment features."
+  },
+  {
+    "id": 336,
+    "name": "Kidney records",
+    "original": "Chronic Kidney Disease",
+    "url": "https://archive.ics.uci.edu/static/public/336/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease",
+    "doi": "10.24432/C5G020",
+    "expected": 400,
+    "bytes": 45092,
+    "sha256": "0eeea8d17f5ad8792d854999d6ddf1602ec4e116616f6ccdfdaef0ba8109e694",
+    "target": "class",
+    "encoding": [
+      "rbc",
+      "pc"
+    ],
+    "imputation": [
+      "age",
+      "bp",
+      "bgr",
+      "sc",
+      "hemo",
+      "rbcc"
+    ],
+    "numeric": [],
+    "categorical": [
+      "pcc",
+      "ba",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane"
+    ],
+    "entity": "",
+    "reason": "Use two cell appearance fields and six measurements with natural missingness. Keep clinical context at default settings."
+  },
+  {
+    "id": 468,
+    "name": "Online shopping",
+    "original": "Online Shoppers Purchasing Intention Dataset",
+    "url": "https://archive.ics.uci.edu/static/public/468/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "doi": "10.24432/C5F88Q",
+    "expected": 12330,
+    "bytes": 1072063,
+    "sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+    "target": "Revenue",
+    "encoding": [
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType"
+    ],
+    "imputation": [],
+    "numeric": [
+      "SpecialDay"
+    ],
+    "categorical": [
+      "Weekend"
+    ],
+    "entity": "",
+    "reason": "Limit input to visitor, calendar and device context. Omit page value, browsing behavior, duration and exit aggregates."
+  },
+  {
+    "id": 529,
+    "name": "Symptom questionnaire",
+    "original": "Early Stage Diabetes Risk Prediction",
+    "url": "https://archive.ics.uci.edu/static/public/529/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset",
+    "doi": "10.24432/C5VG8H",
+    "expected": 520,
+    "bytes": 34682,
+    "sha256": "f6bf14c5d2e939feccd78750da2542f131b78d80355ccf35f29554b1f03fcb97",
+    "target": "class",
+    "encoding": [
+      "polyuria",
+      "polydipsia",
+      "sudden_weight_loss",
+      "weakness",
+      "polyphagia",
+      "visual_blurring"
+    ],
+    "imputation": [],
+    "numeric": [
+      "age"
+    ],
+    "categorical": [
+      "gender",
+      "itching",
+      "irritability",
+      "delayed_healing",
+      "partial_paresis",
+      "muscle_stiffness",
+      "alopecia",
+      "obesity"
+    ],
+    "entity": "",
+    "reason": "Six binary symptom requests. This is a test of preprocessing, without any diagnostic use."
+  },
+  {
+    "id": 563,
+    "name": "Telecom subscriptions",
+    "original": "Iranian Churn",
+    "url": "https://archive.ics.uci.edu/static/public/563/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset",
+    "doi": "10.24432/C5JW3Z",
+    "expected": 3150,
+    "bytes": 131728,
+    "sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+    "target": "Churn",
+    "encoding": [
+      "Complains",
+      "Charge  Amount",
+      "Age Group",
+      "Tariff Plan"
+    ],
+    "imputation": [],
+    "numeric": [
+      "Call  Failure",
+      "Subscription  Length",
+      "Seconds of Use",
+      "Frequency of use",
+      "Frequency of SMS",
+      "Distinct Called Numbers"
+    ],
+    "categorical": [],
+    "entity": "",
+    "reason": "Treat charge bands as categorical. Exclude status, customer value and the redundant age column."
+  },
+  {
+    "id": 697,
+    "name": "University enrollment",
+    "original": "Predict Students' Dropout and Academic Success",
+    "url": "https://archive.ics.uci.edu/static/public/697/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success",
+    "doi": "10.24432/C5MC89",
+    "expected": 4424,
+    "bytes": 495642,
+    "sha256": "a1b1a6531bbb93a5c7fdf0093b47172776652a4ffb12342fb79655c85b74801b",
+    "target": "Target",
+    "encoding": [
+      "Application mode",
+      "Course",
+      "Daytime/evening attendance",
+      "Previous qualification",
+      "Displaced",
+      "International"
+    ],
+    "imputation": [],
+    "numeric": [
+      "Age at enrollment",
+      "Application order",
+      "Admission grade",
+      "Previous qualification (grade)"
+    ],
+    "categorical": [],
+    "entity": "",
+    "reason": "Only entry information. Exclude semester results, fee status and fields collected after enrollment."
+  },
+  {
+    "id": 878,
+    "name": "Cirrhosis records",
+    "original": "Cirrhosis Patient Survival Prediction",
+    "url": "https://archive.ics.uci.edu/static/public/878/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/878/cirrhosis+patient+survival+prediction+dataset-1",
+    "doi": "10.24432/C5R02G",
+    "expected": 418,
+    "bytes": 32961,
+    "sha256": "539c167d30de2dc84d23376712b7f96b4ebb77d76f375574d02d2c51b76861cf",
+    "target": "Status",
+    "encoding": [
+      "Sex",
+      "Edema"
+    ],
+    "imputation": [
+      "Cholesterol",
+      "Copper",
+      "Alk_Phos",
+      "SGOT",
+      "Tryglicerides",
+      "Platelets"
+    ],
+    "numeric": [
+      "Age",
+      "Albumin",
+      "Bilirubin"
+    ],
+    "categorical": [
+      "Drug",
+      "Ascites",
+      "Hepatomegaly",
+      "Spiders"
+    ],
+    "entity": "",
+    "reason": "Classify the recorded status. Exclude ID, follow-up time and staging. Status includes censoring. This does not estimate survival probability."
+  },
+  {
+    "id": 936,
+    "name": "Aging survey",
+    "original": "National Poll on Healthy Aging (NPHA)",
+    "url": "https://archive.ics.uci.edu/static/public/936/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/936/national+poll+on+healthy+aging+(npha)",
+    "doi": "10.3886/ICPSR37305.v1",
+    "expected": 714,
+    "bytes": 22484,
+    "sha256": "cfb2663734619366c85634a8c8356521f6efc29291c2bff0fab2d6e460d3cc58",
+    "target": "Number_of_Doctors_Visited",
+    "encoding": [
+      "Physical_Health",
+      "Mental_Health",
+      "Dental_Health",
+      "Employment",
+      "Trouble_Sleeping",
+      "Prescription_Sleep_Medication"
+    ],
+    "imputation": [],
+    "numeric": [],
+    "categorical": [
+      "Stress_Keeps_Patient_from_Sleeping",
+      "Medication_Keeps_Patient_from_Sleeping",
+      "Pain_Keeps_Patient_from_Sleeping",
+      "Bathroom_Needs_Keeps_Patient_from_Sleeping",
+      "Uknown_Keeps_Patient_from_Sleeping"
+    ],
+    "entity": "",
+    "reason": "Use six coded questionnaire fields and the sleep indicators. Age is constant. Keep coded nonresponses as distinct categories."
+  },
+  {
+    "id": 967,
+    "name": "Phishing indicators II",
+    "original": "PhiUSIIL Phishing URL (Website)",
+    "url": "https://archive.ics.uci.edu/static/public/967/data.csv",
+    "reference": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+    "doi": "10.1016/j.cose.2023.103545",
+    "expected": 235795,
+    "bytes": 56854345,
+    "sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "target": "label",
+    "encoding": [
+      "TLD",
+      "IsDomainIP",
+      "HasObfuscation",
+      "IsHTTPS",
+      "HasTitle",
+      "HasFavicon"
+    ],
+    "imputation": [],
+    "numeric": [
+      "URLLength",
+      "DomainLength",
+      "NoOfSubDomain"
+    ],
+    "categorical": [],
+    "entity": "Domain",
+    "reason": "One record per normalized host. Keep only historical measurements. Omit URLs, filenames, titles and corpus-derived similarity or probability scores. No website visits."
+  }
+]

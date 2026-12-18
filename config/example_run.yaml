@@ -1,0 +1,10 @@
+# Example run configuration (Sprint 0).
+# A run is defined entirely by a config; selecting an experiment is a config
+# change, not new code. Unknown sections are preserved for later sprints.
+
+name: sprint0-smoke
+experiment: none        # later: E0 / E1 / E2 / E3 / E4 / E6
+seeds:
+  base: 0
+levels: []              # later: [L0, L2, L3] primary; [L1, L4] secondary
+models: []              # later: model family identifiers (Research Decisions Q8)

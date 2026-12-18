@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets — NEVER commit real keys. Only .env.example (placeholder) is tracked.
+.env
+.env.*
+!.env.example
+*.secret
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Run artifacts (keep the directory marker, ignore contents)
+runs/*
+!runs/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local public-data lab. Raw rows, local model weights and generated runs stay local.
+.local-models/
+.aura-data/
+.coverage
+htmlcov/
+private-*.zip
+
+# External source holdout cache
+.uci-data/
+
+# Logs and exports from private local evaluations
+*.sqlite3
+*.log
+*.db
+*.partial
+*.pem
+*.key
+private-*

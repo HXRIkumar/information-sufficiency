@@ -1,0 +1,58 @@
+{
+  "granite": {
+    "files": {
+      "README.md": {
+        "git_blob": "5473621863e7644555f3cb5320f2d92e8cd3f725",
+        "sha256": null,
+        "size": 956
+      },
+      "added_tokens.json": {
+        "git_blob": "944f7a55b05d9c0ce245208d27cb11b67b986d6b",
+        "sha256": null,
+        "size": 207
+      },
+      "config.json": {
+        "git_blob": "03e66d25dd4cb6d376c9285788d7a0e92d0cd8b2",
+        "sha256": null,
+        "size": 1001
+      },
+      "merges.txt": {
+        "git_blob": "f8479fb696fe07332c55300a6accf8cc191acc6a",
+        "sha256": null,
+        "size": 441810
+      },
+      "model.safetensors": {
+        "git_blob": "04f9e507501dbae714b08d83ca40b3980b9fa187",
+        "sha256": "f37ff14b14f2db07b4fc476e57e619b038b264fcc9f0681bc13274772698ac93",
+        "size": 1425458043
+      },
+      "model.safetensors.index.json": {
+        "git_blob": "b5b7ca2ac0cb6ce76099d156a1807208d5058426",
+        "sha256": null,
+        "size": 65280
+      },
+      "special_tokens_map.json": {
+        "git_blob": "4ccaca4ecb4010d47211e47ab421192ad7923c30",
+        "sha256": null,
+        "size": 801
+      },
+      "tokenizer.json": {
+        "git_blob": "4dbede017f0aa7bd21a51925fefd87fe788eb6d1",
+        "sha256": null,
+        "size": 3476578
+      },
+      "tokenizer_config.json": {
+        "git_blob": "1c76b87f301ff1ffecf652a6304b722f23a4f6d8",
+        "sha256": null,
+        "size": 9935
+      },
+      "vocab.json": {
+        "git_blob": "0a11f2016e660fd490f7bf168e6d1f9c86a8f744",
+        "sha256": null,
+        "size": 776995
+      }
+    },
+    "id": "mlx-community/granite-3.3-2b-instruct-4bit",
+    "revision": "58246c5498495c14599525c852cfadb66c9f3084"
+  }
+}

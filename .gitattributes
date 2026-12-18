@@ -1,0 +1,21 @@
+*.py text eol=lf
+*.json text eol=lf
+*.sha256 text eol=lf
+*.command text eol=lf
+*.md text eol=lf
+*.lock text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.pdf -text
+*.docx -text
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.csv -text whitespace=cr-at-eol
+*.cmd -text whitespace=cr-at-eol
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.env.example text eol=lf
+LICENSE text eol=lf
+SHA256SUMS text eol=lf

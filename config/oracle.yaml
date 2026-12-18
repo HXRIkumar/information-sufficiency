@@ -1,0 +1,24 @@
+# Oracle configuration (Oracle Design v1 §2/§7).
+#
+# Phase 4A: these values are INERT placeholders — no model is trained and no
+# correctness is computed. They mirror the `aura_proto.oracle.config.OracleConfig`
+# defaults and document the agreed Phase 4B targets.
+
+# Statistical-indifference (τ) band — parameters are pilot-set (Research Decisions Q3).
+tau:
+  alpha: 0.05            # per-comparison significance, pre-Holm (PLACEHOLDER)
+  delta: 0.0             # minimum meaningful effect size (PLACEHOLDER, pilot-set)
+  synthetic_delta: 0.0   # synthetic arm: exact correctness (δ ≈ 0)
+  calibrated: false      # set true only once the pilot fixes (alpha, delta)
+
+# Downstream procedure 𝔇 — concrete estimators/metrics wired in Phase 4B.
+downstream:
+  primary_family: hist_gradient_boosting
+  secondary_family: random_forest
+  primary_metric: balanced_accuracy
+  secondary_metric: macro_f1
+  n_seeds: 5
+  n_folds: 5
+
+# Master switch: keeps the skeleton from attempting to score in Phase 4A.
+scoring_enabled: false

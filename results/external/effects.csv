@@ -1,0 +1,97 @@
+agent,endpoint,uci_id,source,effect_pp,vs_default_pp,flag_vs_router_pp
+large,single,46,Hepatitis records,0.0,-0.1371027346637188,0.0
+large,single,89,Solar activity,0.04024238566565641,0.00017609966121989729,0.0
+large,single,161,Mammography records,0.023409088892534236,0.026118965786570136,0.0
+large,single,296,Hospital readmissions,-0.11094031090351231,-0.07475251647721115,0.04206842867000571
+large,single,336,Kidney records,0.009412650602402817,0.04608314209217923,0.0
+large,single,468,Online shopping,0.04455366453003373,0.0,0.0
+large,single,529,Symptom questionnaire,0.0021633783316099553,0.0,0.0
+large,single,563,Telecom subscriptions,0.00828791254490202,-0.007482748927500893,0.007482748927500893
+large,single,697,University enrollment,0.010346519029891255,0.012297529953270159,-0.012297529953270159
+large,single,878,Cirrhosis records,0.007037436610290992,-0.12597326047273372,0.0
+large,single,936,Aging survey,0.09769796785652485,-0.04110097982598648,0.0
+large,single,967,Phishing indicators II,-0.010046581932898757,-0.03822839938635303,0.03822839938635303
+large,whole,46,Hepatitis records,0.0,-0.6300813008130013,0.0
+large,whole,89,Solar activity,-0.08101198899221895,-0.3720719566110864,0.0
+large,whole,161,Mammography records,0.14977817431742757,0.10447586314638047,0.0
+large,whole,296,Hospital readmissions,-0.6656418654210849,-0.44851509886327245,0.2524105720200176
+large,whole,336,Kidney records,0.04606009070297068,0.5682730923694979,0.0
+large,whole,468,Online shopping,0.2673219871801469,0.0,0.0
+large,whole,529,Symptom questionnaire,0.012980269989615323,0.0,0.0
+large,whole,563,Telecom subscriptions,0.033151650179708,-0.029930995709959163,0.029930995709959163
+large,whole,697,University enrollment,0.06207911417934753,0.0737851797196154,-0.0737851797196154
+large,whole,878,Cirrhosis records,-0.09960812830310806,-1.2957183161585673,0.0
+large,whole,936,Aging survey,0.5861878071391657,-0.24660587895586894,0.0
+large,whole,967,Phishing indicators II,-0.060279491597348134,-0.22937039631802936,0.22937039631802936
+small,single,46,Hepatitis records,0.0,-0.1371027346637188,0.0
+small,single,89,Solar activity,0.0,-0.18277786944067564,0.0
+small,single,161,Mammography records,0.0,-0.308181409568975,0.0
+small,single,296,Hospital readmissions,-0.03305252246275647,-0.12527990430102331,0.0
+small,single,336,Kidney records,0.0,-0.07420754446356703,0.0
+small,single,468,Online shopping,0.0,-0.6003551216317127,0.0
+small,single,529,Symptom questionnaire,0.0,0.031803671935970446,0.0
+small,single,563,Telecom subscriptions,0.0,-0.1176259694174897,0.0
+small,single,697,University enrollment,0.0,-0.26621387185947754,0.0
+small,single,878,Cirrhosis records,0.0,-0.16204829654776765,0.0
+small,single,936,Aging survey,0.0,-0.32045127285927344,0.0
+small,single,967,Phishing indicators II,0.0,-0.16196685383731424,0.0
+small,whole,46,Hepatitis records,0.0,-0.6300813008130013,0.0
+small,whole,89,Solar activity,0.0,-0.22689669347781827,0.0
+small,whole,161,Mammography records,0.0,-1.1276536613877841,0.0
+small,whole,296,Hospital readmissions,-0.1146795892641439,-0.9697941649621455,0.0
+small,whole,336,Kidney records,0.0,-0.2289634729393697,0.0
+small,whole,468,Online shopping,0.0,-2.313791409536081,0.0
+small,whole,529,Symptom questionnaire,0.0,0.03138513042266755,0.0
+small,whole,563,Telecom subscriptions,0.0,-0.2953545198439156,0.0
+small,whole,697,University enrollment,0.0,-1.9636417558050345,0.0
+small,whole,878,Cirrhosis records,0.0,-1.106929408816193,0.0
+small,whole,936,Aging survey,0.0,1.3404426498368982,0.0
+small,whole,967,Phishing indicators II,0.0,-0.9995326815374628,0.0
+granite,single,46,Hepatitis records,0.025203252032546253,-0.011086474501098564,0.0
+granite,single,89,Solar activity,0.0,-0.7083711130894343,0.0
+granite,single,161,Mammography records,0.019589224339944256,-0.06751738978357791,0.0
+granite,single,296,Hospital readmissions,0.0,0.15178026335352923,0.0
+granite,single,336,Kidney records,-0.014620983935742515,-0.050051396060435405,0.0
+granite,single,468,Online shopping,0.0,-0.37712484520994183,0.0
+granite,single,529,Symptom questionnaire,0.0,0.031803671935970446,0.0
+granite,single,563,Telecom subscriptions,0.0,-0.15083301796223747,0.0
+granite,single,697,University enrollment,0.0,-0.16546698733107545,0.0
+granite,single,878,Cirrhosis records,0.027191975976703642,-0.03249502070256094,0.0
+granite,single,936,Aging survey,0.0,-0.8327936860950347,0.0
+granite,single,967,Phishing indicators II,0.0,-0.16909090472067012,0.0
+granite,whole,46,Hepatitis records,0.12601626016260914,0.0,0.0
+granite,whole,89,Solar activity,0.0,-2.769504160913616,0.0
+granite,whole,161,Mammography records,0.0,-1.9325179455009112,0.0
+granite,whole,296,Hospital readmissions,0.0,-0.41917238529969314,0.0
+granite,whole,336,Kidney records,-0.11696787148591792,0.001195257219366308,0.0
+granite,whole,468,Online shopping,0.0,-2.558896973790592,0.0
+granite,whole,529,Symptom questionnaire,0.0,0.03138513042266755,0.0
+granite,whole,563,Telecom subscriptions,0.0,-0.2502759297678847,0.0
+granite,whole,697,University enrollment,0.0,-0.7615569236082864,0.0
+granite,whole,878,Cirrhosis records,0.4819667766096436,-0.3223463391178183,0.0
+granite,whole,936,Aging survey,0.0,-1.6095841532482391,0.0
+granite,whole,967,Phishing indicators II,0.0,-1.0145454283240207,0.0
+portable,single,46,Hepatitis records,0.030303030303024947,0.3015521064301474,
+portable,single,89,Solar activity,-0.052128618925506576,-0.22495478323819595,
+portable,single,161,Mammography records,0.10323627448619588,0.06654646303361211,
+portable,single,296,Hospital readmissions,0.10562901406772074,0.2915054045848797,
+portable,single,336,Kidney records,-0.08128944348824163,0.00034662459361678444,
+portable,single,468,Online shopping,-0.010909215991972143,-0.20555521442047198,
+portable,single,529,Symptom questionnaire,-0.017274737423988995,-0.020729684908793455,
+portable,single,563,Telecom subscriptions,-0.017317962175456003,-0.14205672291947025,
+portable,single,697,University enrollment,0.010435235982841906,-0.05643155618287876,
+portable,single,878,Cirrhosis records,0.001990518483585557,0.28983544117192617,
+portable,single,936,Aging survey,0.055212550334571286,-0.17082551560801407,
+portable,single,967,Phishing indicators II,0.013505463507024196,-0.05206907080976819,
+portable,whole,46,Hepatitis records,0.207317073170743,3.863636363636358,
+portable,whole,89,Solar activity,0.03419912190598673,0.0076230140300226346,
+portable,whole,161,Mammography records,0.7220481951345392,0.20555057471522975,
+portable,whole,296,Hospital readmissions,-0.38237123409198825,-0.36532349724510693,
+portable,whole,336,Kidney records,-0.5145633554626716,0.36866513673743384,
+portable,whole,468,Online shopping,-0.2744218613012994,-0.746830002149157,
+portable,whole,529,Symptom questionnaire,-0.10364842454393397,-0.12437810945271632,
+portable,whole,563,Telecom subscriptions,0.04105125993616454,-0.12693445712576024,
+portable,whole,697,University enrollment,-0.05813793090121422,-0.14123514205176546,
+portable,whole,878,Cirrhosis records,-0.1028386019214067,0.1663367884541911,
+portable,whole,936,Aging survey,-0.14536210826480156,0.033100235915023424,
+portable,whole,967,Phishing indicators II,0.08103278104208966,-0.31241442485859805,
